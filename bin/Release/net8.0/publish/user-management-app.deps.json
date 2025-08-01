@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v8.0": {
       "user-management-app/1.0.0": {
         "dependencies": {
+          "Microsoft.EntityFrameworkCore.Design": "8.0.3",
           "Microsoft.EntityFrameworkCore.Tools": "8.0.3",
           "Pomelo.EntityFrameworkCore.MySql": "8.0.3"
         },

@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "f+BDNLLw/X0ef0pPKIIbap2yvofor+BP9jXA2QyX6O0=",
+  "Hash": "Sn6hWBfq2a8nTDiRQ0+1KXP1YYQs69/h3DklSdM2f+M=",
   "Source": "user-management-app",
   "BasePath": "_content/user-management-app",
   "Mode": "Default",
@@ -53,6 +53,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\ansal\\Documents\\dotnet-tests\\user-management-app\\obj\\Release\\net8.0\\scopedcss\\projectbundle\\user-management-app.bundle.scp.css"
+    },
+    {
+      "Identity": "C:\\Users\\ansal\\Documents\\dotnet-tests\\user-management-app\\wwwroot\\css\\components\\login.css",
+      "SourceId": "user-management-app",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\ansal\\Documents\\dotnet-tests\\user-management-app\\wwwroot\\",
+      "BasePath": "_content/user-management-app",
+      "RelativePath": "css/components/login.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\components\\login.css"
     },
     {
       "Identity": "C:\\Users\\ansal\\Documents\\dotnet-tests\\user-management-app\\wwwroot\\css\\site.css",

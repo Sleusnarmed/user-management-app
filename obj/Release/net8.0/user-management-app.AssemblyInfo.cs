@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("bbf8bd19-8249-4943-b261-13fa964d3c08")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("user-management-app")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cec13248a781f5096d85918cf42ee66fcb44f448")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6dfd5b73254d373492b02269ca76d2df92ddb87e")]
 [assembly: System.Reflection.AssemblyProductAttribute("user-management-app")]
 [assembly: System.Reflection.AssemblyTitleAttribute("user-management-app")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

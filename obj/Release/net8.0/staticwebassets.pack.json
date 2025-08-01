@@ -5,6 +5,10 @@
       "PackagePath": "staticwebassets\\user-management-app.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\ansal\\Documents\\dotnet-tests\\user-management-app\\wwwroot\\css\\components\\login.css",
+      "PackagePath": "staticwebassets\\css\\components\\login.css"
+    },
+    {
       "Id": "C:\\Users\\ansal\\Documents\\dotnet-tests\\user-management-app\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },

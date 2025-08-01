@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
-using Task4_UserManagement.Models;
+using user_management_app.Models;
 
-namespace Task4_UserManagement.Data;
+namespace user_management_app.Data;
 
 public partial class UserIndexContext : DbContext
 {

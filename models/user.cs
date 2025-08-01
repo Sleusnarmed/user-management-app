@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Task4_UserManagement.Models;
+namespace user_management_app.Models;
 
 public partial class User
 {
