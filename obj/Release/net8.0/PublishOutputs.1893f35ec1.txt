@@ -1,0 +1,7 @@
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\user-management-app.exe
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\appsettings.Development.json
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\appsettings.json
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\user-management-app.dll
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\user-management-app.deps.json
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\user-management-app.runtimeconfig.json
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\bin\Release\net8.0\publish\user-management-app.pdb
