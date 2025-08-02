@@ -1,9 +1,6 @@
 @page "/admin-panel"
 @model AdminPanelModel
-@{
-    Layout = null;
-    ViewData["Title"] = "Admin Panel";
-}
+@{ Layout = null; ViewData["Title"] = "Admin Panel"; }
 
 <!DOCTYPE html>
 <html lang="en">
@@ -11,6 +8,7 @@
     <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"]</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <script src="~/js/adminpanel.js" asp-append-version="true"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="~/css/components/admin.css" />
 </head>
@@ -21,14 +19,10 @@
 
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 px-4 gap-3">
             <form method="post" class="d-flex gap-2" id="actionForm">
-                <input type="hidden" name="selectedUserIds" id="selectedUserIds" />
-                @foreach (var action in new[] { ("BlockUsers", "block", "warning"), ("UnblockUsers", "unblock", "success"), ("DeleteUsers", "delete", "danger") })
+                @foreach (var (handler, action, color) in new[] { ("BlockUsers", "block", "warning"), ("UnblockUsers", "unblock", "success"), ("DeleteUsers", "delete", "danger") })
                 {
-                    <button type="button" class="btn btn-@action.Item3"
-                            data-handler="@action.Item1"
-                            data-action="@action.Item2"
-                            onclick="handleAction(this)">
-                        @action.Item2.First().ToString().ToUpper()@action.Item2.Substring(1)
+                    <button type="button" class="btn btn-@color" data-handler="@handler" data-action="@action" onclick="handleAction(this)">
+                        @(char.ToUpper(action[0]) + action[1..])
                     </button>
                 }
             </form>
@@ -51,38 +45,18 @@
                 <tbody>
                     @foreach (var user in Model.Users)
                     {
-                        var statusClass = user.Status == "active" ? "status-active" : "status-blocked";
                         <tr>
                             <td><input type="checkbox" class="user-checkbox" value="@user.Id" /></td>
                             <td>@user.Name</td>
                             <td>@user.Email</td>
                             <td>@AdminPanelModel.GetTime(user.LastLogin)</td>
                             <td>@user.RegistrationTime.ToString("dd/MM/yyyy")</td>
-                            <td><span class="status-badge @statusClass">@user.Status</span></td>
+                            <td><span class="status-badge @(user.Status == "active" ? "status-active" : "status-blocked")">@user.Status</span></td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
     </div>
-
-    <script>
-        document.getElementById('selectAllCheckbox').onchange = (e) => 
-            document.querySelectorAll('.user-checkbox').forEach(cb => cb.checked = e.target.checked);
-
-        const handleAction = (btn) => {
-            const ids = [...document.querySelectorAll('.user-checkbox:checked')].map(cb => cb.value);
-            if (!ids.length) return Swal.fire('Error', 'Please select at least one user.', 'error');
-            
-            document.getElementById('selectedUserIds').value = ids.join(',');
-            document.getElementById('actionForm').action = `?handler=${btn.dataset.handler}`;
-            document.getElementById('actionForm').submit();
-        };
-
-        if (new URLSearchParams(window.location.search).has('action')) {
-            Swal.fire('Success', `Users ${new URLSearchParams(window.location.search).get('action')}ed successfully`, 'success');
-            history.replaceState(null, '', location.pathname);
-        }
-    </script>
 </body>
 </html>

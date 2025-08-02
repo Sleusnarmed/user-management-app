@@ -108,3 +108,4 @@ C:\Users\ansal\Documents\dotnet-tests\user-management-app\obj\Debug\net8.0\refin
 C:\Users\ansal\Documents\dotnet-tests\user-management-app\obj\Debug\net8.0\user-management-app.pdb
 C:\Users\ansal\Documents\dotnet-tests\user-management-app\obj\Debug\net8.0\user-management-app.genruntimeconfig.cache
 C:\Users\ansal\Documents\dotnet-tests\user-management-app\obj\Debug\net8.0\ref\user-management-app.dll
+C:\Users\ansal\Documents\dotnet-tests\user-management-app\obj\Debug\net8.0\user-management-app.sourcelink.json

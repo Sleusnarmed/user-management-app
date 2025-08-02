@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("user-management-app")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+09018e47ec839d2896740ce946dc5ab9b17fdc56")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dc5d8497300a5edaab973dd04d3a58134c3c7961")]
 [assembly: System.Reflection.AssemblyProductAttribute("user-management-app")]
 [assembly: System.Reflection.AssemblyTitleAttribute("user-management-app")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
