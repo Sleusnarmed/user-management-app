@@ -1,19 +1,69 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Identity;
+using user_management_app.Models;
+using user_management_app.Data;
+using Microsoft.EntityFrameworkCore;
 
-namespace user_management_app.Pages;
-
-public class IndexModel : PageModel
+namespace user_management_app.Pages
 {
-    private readonly ILogger<IndexModel> _logger;
-
-    public IndexModel(ILogger<IndexModel> logger)
+    public class IndexModel : PageModel
     {
-        _logger = logger;
-    }
+        private readonly UserIndexContext _context;
+        private readonly IPasswordHasher<User> _passwordHasher;
 
-    public void OnGet()
-    {
+        [BindProperty] public string Email { get; set; } = null!;
+        [BindProperty] public string Password { get; set; } = null!;
+        [BindProperty] public string Name { get; set; } = null!;
 
+        public IndexModel(UserIndexContext context, IPasswordHasher<User> passwordHasher)
+            => (_context, _passwordHasher) = (context, passwordHasher);
+
+        public void OnGet() { }
+
+        public async Task<IActionResult> OnPostLogin()
+        {
+            var user = await _context.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Email.ToLower() == Email.ToLower());
+
+            if (user is null || _passwordHasher.VerifyHashedPassword(user, user.PasswordHash, Password) != PasswordVerificationResult.Success)
+                return InvalidCredentials();
+
+            user.LastLogin = DateTime.UtcNow;
+            _context.Users.Update(user);
+            await _context.SaveChangesAsync();
+
+            HttpContext.Session.SetInt32("UserId", user.Id);
+            return RedirectToPage("/AdminPanel");
+        }
+
+        public async Task<IActionResult> OnPostSignUp()
+        {
+            if (await _context.Users.AnyAsync(u => u.Email.ToLower() == Email.ToLower()))
+                return InvalidCredentials("Email already exists");
+
+            var user = new User
+            {
+                Name = Name,
+                Email = Email,
+                PasswordHash = _passwordHasher.HashPassword(new User(), Password),
+                Status = "active",
+                RegistrationTime = DateTime.UtcNow,
+                LastLogin = DateTime.UtcNow
+            };
+
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+            user.LastLogin = DateTime.UtcNow;
+            HttpContext.Session.SetInt32("UserId", user.Id);
+            return RedirectToPage("/AdminPanel");
+        }
+
+        private IActionResult InvalidCredentials(string message = "Invalid credentials")
+        {
+            ModelState.AddModelError("", message);
+            return Page();
+        }
     }
 }
