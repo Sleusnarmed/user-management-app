@@ -1,18 +1,88 @@
-@page
-@model Task4_UserManagement.Pages.AdminPanelModel
+@page "/admin-panel"
+@model AdminPanelModel
 @{
-    Layout = null; // No shared layout
+    Layout = null;
     ViewData["Title"] = "Admin Panel";
 }
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8" name="viewport" content="width=device-width, initial-scale=1" />
     <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="stylesheet" href="~/css/components/admin.css" />
 </head>
+
 <body>
-    <h1 style="text-align:center; margin-top: 50px;">ADMIN PANEL</h1>
+    <div class="w-100 px-1">
+        <h2 class="mb-3 mt-4 text-center">User Management</h2>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4 px-4 gap-3">
+            <form method="post" class="d-flex gap-2" id="actionForm">
+                <input type="hidden" name="selectedUserIds" id="selectedUserIds" />
+                @foreach (var action in new[] { ("BlockUsers", "block", "warning"), ("UnblockUsers", "unblock", "success"), ("DeleteUsers", "delete", "danger") })
+                {
+                    <button type="button" class="btn btn-@action.Item3"
+                            data-handler="@action.Item1"
+                            data-action="@action.Item2"
+                            onclick="handleAction(this)">
+                        @action.Item2.First().ToString().ToUpper()@action.Item2.Substring(1)
+                    </button>
+                }
+            </form>
+            <input type="search" class="form-control" placeholder="Search users..." />
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th><input type="checkbox" id="selectAllCheckbox" /></th>
+                        @foreach (var header in new[] { "name", "email", "lastSeen", "registerTime", "status" })
+                        {
+                            var label = System.Globalization.CultureInfo.CurrentCulture.TextInfo.ToTitleCase(header.Replace("Time", " Time").Replace("Seen", " Seen"));
+                            var asc = Request.Query["sortBy"] != header || Request.Query["asc"] != "True";
+                            <th><a href="?sortBy=@header&asc=@asc">@label</a></th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model.Users)
+                    {
+                        var statusClass = user.Status == "active" ? "status-active" : "status-blocked";
+                        <tr>
+                            <td><input type="checkbox" class="user-checkbox" value="@user.Id" /></td>
+                            <td>@user.Name</td>
+                            <td>@user.Email</td>
+                            <td>@AdminPanelModel.GetTime(user.LastLogin)</td>
+                            <td>@user.RegistrationTime.ToString("dd/MM/yyyy")</td>
+                            <td><span class="status-badge @statusClass">@user.Status</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('selectAllCheckbox').onchange = (e) => 
+            document.querySelectorAll('.user-checkbox').forEach(cb => cb.checked = e.target.checked);
+
+        const handleAction = (btn) => {
+            const ids = [...document.querySelectorAll('.user-checkbox:checked')].map(cb => cb.value);
+            if (!ids.length) return Swal.fire('Error', 'Please select at least one user.', 'error');
+            
+            document.getElementById('selectedUserIds').value = ids.join(',');
+            document.getElementById('actionForm').action = `?handler=${btn.dataset.handler}`;
+            document.getElementById('actionForm').submit();
+        };
+
+        if (new URLSearchParams(window.location.search).has('action')) {
+            Swal.fire('Success', `Users ${new URLSearchParams(window.location.search).get('action')}ed successfully`, 'success');
+            history.replaceState(null, '', location.pathname);
+        }
+    </script>
 </body>
 </html>

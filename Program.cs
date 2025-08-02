@@ -10,7 +10,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using MySqlConnector;
-using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 using user_management_app.Models;
 using Microsoft.AspNetCore.Identity;
 
@@ -35,17 +34,13 @@ try
 
      try
      {
-         // Always use DefaultConnection for now (remove env.IsProduction check)
          var connectionString = config.GetConnectionString("DefaultConnection") ??
              throw new Exception("Missing connection string");
-
-         // Always apply SSL configuration (Aiven requires it)
+             // my db needs a cert sshl, using aiven free-tier
          var certBase64 = config["AIVEN_CA_CERT"] ??
                         throw new Exception("AIVEN_CA_CERT is required");
-
          var certPath = Path.Combine(Path.GetTempPath(), "aiven-ca.pem");
          File.WriteAllText(certPath, Encoding.UTF8.GetString(Convert.FromBase64String(certBase64)));
-
          var csb = new MySqlConnectionStringBuilder(connectionString)
          {
              SslMode = MySqlSslMode.VerifyCA,
@@ -65,14 +60,10 @@ try
     builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
     builder.Services.AddSession();
     var app = builder.Build();
-
-    // 4. Pre-startup checks
     app.Lifetime.ApplicationStarted.Register(() =>
     {
         Console.WriteLine("Application successfully started");
     });
-
-    // Configure pipeline
     if (!app.Environment.IsDevelopment())
     {
         app.UseExceptionHandler("/Error");
@@ -86,16 +77,12 @@ try
     app.UseAuthorization();
     app.MapRazorPages();
     app.MapHealthChecks("/health");
-
-    // 5. Explicit startup message
     app.Logger.LogInformation("Starting application...");
     Console.WriteLine("Starting application...");
-
     app.Run();
 }
 catch (Exception ex)
 {
-    // 6. Global error handler with detailed logging
     Console.WriteLine($"Fatal startup error: {ex}");
     throw;
 }
